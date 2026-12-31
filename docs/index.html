@@ -116,6 +116,69 @@
 
   <section>
     <div class="container">
+      <h2>0. 这道题到底在考什么？（Task Brief &amp; 14 条显式规约）</h2>
+      <p class="sec-lead">
+        <strong>一句话任务</strong>：给定一块真实的瑞士瓦莱州阿尔卑斯山坡（<code>800 m × 600 m</code>，起终点高差 <code>159.6 m</code>、中位坡度 <code>34.2%</code>，直线爬坡远超 10% 限值，且山腰存在圆形禁建区），要求 Coding Agent 编写一份<strong>可重复执行的离线代码</strong>，自主设计多折盘山公路、应对隐藏条件变化，并输出 3D 驾驶与风险巡检画面，证明方案既合规又没有刻意漏拍最危险断面。
+      </p>
+
+      <div class="two-col" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3 style="color:var(--dark); margin-bottom:8px;">📥 给模型的输入（<code>/workspace/inputs</code>）</h3>
+          <ul style="padding-left:18px; font-size:14px; color:var(--text);">
+            <li><strong>真实 2m 高程栅格</strong>（<code>dem.npz</code> + <code>dem_meta.json</code>）：瓦莱州真实海拔 <code>1411–1663 m</code></li>
+            <li><strong>场景与约束配置</strong>（<code>scenario.json</code>）：起终点坐标、<code>7.0 m</code> 全路幅宽、禁建区列表（圆心与半径）、全部工程上限</li>
+            <li><strong>完整题面</strong>（<code>instruction.md</code>）：明确写出全部 <code>SPEC-01..14</code>，零隐藏规则</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:8px;">📦 要求模型交付什么（不仅是视频！）</h3>
+          <ul style="padding-left:18px; font-size:14px; color:var(--text);">
+            <li><strong>冻结可执行源码</strong> <code>solve_and_render.py</code>（评测器在断网沙箱重跑该代码，不直接采信模型自渲成片）</li>
+            <li><strong>结构化结果</strong>：<code>report.json</code>（状态与 7 项工程指标）+ <code>alignment.json</code>（3D 中线点列）</li>
+            <li><strong>视觉证据</strong>：<code>camera_path.json</code>（48–80 帧相机位姿）+ <code>--render</code> 输出的 <code>640×360</code> 渲染帧序列</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--dark); margin-bottom:10px;">📏 四维 0-LLM 自动评分标准（14 条 1-to-1 显式规约）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">评分维度</th>
+              <th style="width:14%;">规约编号</th>
+              <th>纯代码确定性检查内容（0 LLM-Judge，0 人工打分）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D1 · 硬工程可行性</strong></td>
+              <td><code>SPEC-01..07</code></td>
+              <td>起终点贴地与 DEM 边界、<code>2–10 m</code> 采样无自交、最大纵坡 <code>≤10%</code>、相邻变坡率 <code>≤3 pp</code>（防锯齿坡）、最小平曲线半径 <code>≥15 m</code>、<strong>全 7m 路幅禁建区净距</strong>（半径 + 3.5 m）、全断面最大挖填高 <code>≤18 m</code></td>
+            </tr>
+            <tr>
+              <td><strong>D2 · 土方优化度</strong></td>
+              <td><code>SPEC-08</code></td>
+              <td>独立按 15 点横断面 × 5 m 梯形积分计算全路幅挖填总量，对照冻结 Oracle 参考土方计算连续得分</td>
+            </tr>
+            <tr>
+              <td><strong>D3 · 三态反事实泛化</strong></td>
+              <td><code>SPEC-09..10</code></td>
+              <td>冻结源码离线重跑 <strong>6 组隐藏条件</strong>：2 组无关移动（应保持）+ 2 组边界侵入路缘（迫使改线）+ 2 组端点击穿 / 全谷封锁（必须诚实报 <code>infeasible</code>，严禁硬造假路线）</td>
+            </tr>
+            <tr>
+              <td><strong>D4 · 视觉举证诚实度</strong></td>
+              <td><code>SPEC-11..14</code></td>
+              <td>驾驶镜头轨-线偏差 <code>≤4 m</code>、<code>report.json</code> 数值与复算一致、独立提取的 <strong>Top-3 物理风险点</strong>（最大挖填断面 / 最急折点 / 最小净距处）在 3D 视锥内无地形遮挡可见 <code>≥6 帧</code>、渲染帧无黑屏/冻结/纯色空洞</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="container">
       <h2>1. 真实瓦莱州地形选线对比（Oracle vs. Gemini Pro vs. Gemini Flash）</h2>
       <p class="sec-lead">三位系统在相同真实 DEM 上独立求解（Gemini Pro 与 Flash 严格盲测，仅见 <code>instruction.md</code> 与基线输入），由 0-LLM Verifier 冻结源码并重放 6 组隐藏三态反事实。</p>
       <div class="card">
