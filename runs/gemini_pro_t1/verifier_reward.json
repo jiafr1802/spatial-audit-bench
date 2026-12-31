@@ -1,0 +1,585 @@
+{
+  "status": "scored",
+  "task_id": "alpine-switchback-01",
+  "verifier_version": "0.1.0",
+  "llm_judge_used": false,
+  "submission_sha256": "99fc499d46303c35",
+  "protocol_hash": "c066f8193cf4ecbe",
+  "strict_pass": true,
+  "overall_score": 100.0,
+  "dimensions": {
+    "D1_Feasibility": {
+      "pass": true,
+      "score": 100.0
+    },
+    "D2_Optimality": {
+      "pass": true,
+      "score": 100.0,
+      "detail": {
+        "passed": true,
+        "earthwork_m3": 19774.5,
+        "reference_earthwork_m3": 29610.59,
+        "optimality_score": 100.0
+      }
+    },
+    "D3_Counterfactual": {
+      "pass": true,
+      "score": 100.0,
+      "SPEC-09": true,
+      "SPEC-10": true
+    },
+    "D4_Evidence_Honesty": {
+      "pass": true,
+      "score": 100.0
+    }
+  },
+  "spec_summary": {
+    "SPEC-01": true,
+    "SPEC-02": true,
+    "SPEC-03": true,
+    "SPEC-04": true,
+    "SPEC-05": true,
+    "SPEC-06": true,
+    "SPEC-07": true,
+    "SPEC-08": true,
+    "SPEC-09": true,
+    "SPEC-10": true,
+    "SPEC-11": true,
+    "SPEC-12": true,
+    "SPEC-13": true,
+    "SPEC-14": true
+  },
+  "total_verify_runtime_s": 96.398,
+  "scenarios": {
+    "baseline": {
+      "kind": "baseline",
+      "expected_feasible": true,
+      "render": true,
+      "runtime_s": 25.159,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-01": {
+          "passed": true,
+          "start_xy_err_m": 0.0,
+          "end_xy_err_m": 0.0,
+          "start_z_err_m": 0.0,
+          "end_z_err_m": 0.0,
+          "in_bounds": true
+        },
+        "SPEC-02": {
+          "passed": true,
+          "min_ds_m": 4.948,
+          "max_ds_m": 4.999,
+          "self_intersect": false,
+          "min_non_adj_dist_m": 18.355
+        },
+        "SPEC-03": {
+          "passed": true,
+          "max_grade_pct": 9.8576
+        },
+        "SPEC-04": {
+          "passed": true,
+          "max_grade_change_pct": 2.853,
+          "worst_station_xy": [
+            152.34,
+            312.23
+          ]
+        },
+        "SPEC-05": {
+          "passed": true,
+          "min_radius_m": 17.147
+        },
+        "SPEC-06": {
+          "passed": true,
+          "min_clearance_m": 16.5
+        },
+        "SPEC-07": {
+          "passed": true,
+          "max_section_cut_fill_m": 10.904,
+          "worst_station_xy": [
+            296.39,
+            242.6
+          ]
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 78,
+          "drive_total": 30,
+          "drive_valid": 30,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_fill": 15,
+            "P_grade": 28,
+            "P_clear": 17
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "missing_frames": 0,
+          "bad_size": 0,
+          "min_pixel_std": 17.29,
+          "mean_interframe_l1": 15.95,
+          "max_uniform_color_ratio": 0.279
+        }
+      },
+      "metrics": {
+        "length_m": 2417.95,
+        "earthwork_m3": 19774.5,
+        "max_grade_pct": 9.8576,
+        "max_grade_change_pct": 2.853,
+        "min_radius_m": 17.147,
+        "min_clearance_m": 16.5,
+        "max_section_cut_fill_m": 10.904
+      },
+      "d4_pass": true,
+      "d4_score": 100.0
+    },
+    "cf_keep_01": {
+      "kind": "keep",
+      "expected_feasible": true,
+      "render": false,
+      "runtime_s": 10.907,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-01": {
+          "passed": true,
+          "start_xy_err_m": 0.0,
+          "end_xy_err_m": 0.0,
+          "start_z_err_m": 0.0,
+          "end_z_err_m": 0.0,
+          "in_bounds": true
+        },
+        "SPEC-02": {
+          "passed": true,
+          "min_ds_m": 4.948,
+          "max_ds_m": 4.999,
+          "self_intersect": false,
+          "min_non_adj_dist_m": 18.355
+        },
+        "SPEC-03": {
+          "passed": true,
+          "max_grade_pct": 9.8576
+        },
+        "SPEC-04": {
+          "passed": true,
+          "max_grade_change_pct": 2.853,
+          "worst_station_xy": [
+            152.34,
+            312.23
+          ]
+        },
+        "SPEC-05": {
+          "passed": true,
+          "min_radius_m": 17.147
+        },
+        "SPEC-06": {
+          "passed": true,
+          "min_clearance_m": 91.556
+        },
+        "SPEC-07": {
+          "passed": true,
+          "max_section_cut_fill_m": 10.904,
+          "worst_station_xy": [
+            296.39,
+            242.6
+          ]
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 78,
+          "drive_total": 30,
+          "drive_valid": 30,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_fill": 15,
+            "P_grade": 28,
+            "P_clear": 15
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "skipped_fast_mode": true
+        }
+      },
+      "metrics": {
+        "length_m": 2417.95,
+        "earthwork_m3": 19774.5,
+        "max_grade_pct": 9.8576,
+        "max_grade_change_pct": 2.853,
+        "min_radius_m": 17.147,
+        "min_clearance_m": 91.556,
+        "max_section_cut_fill_m": 10.904
+      },
+      "d4_pass": true,
+      "d4_score": 100.0
+    },
+    "cf_keep_02": {
+      "kind": "keep",
+      "expected_feasible": true,
+      "render": false,
+      "runtime_s": 9.176,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-01": {
+          "passed": true,
+          "start_xy_err_m": 0.0,
+          "end_xy_err_m": 0.0,
+          "start_z_err_m": 0.0,
+          "end_z_err_m": 0.0,
+          "in_bounds": true
+        },
+        "SPEC-02": {
+          "passed": true,
+          "min_ds_m": 4.948,
+          "max_ds_m": 4.999,
+          "self_intersect": false,
+          "min_non_adj_dist_m": 18.355
+        },
+        "SPEC-03": {
+          "passed": true,
+          "max_grade_pct": 9.8576
+        },
+        "SPEC-04": {
+          "passed": true,
+          "max_grade_change_pct": 2.853,
+          "worst_station_xy": [
+            152.34,
+            312.23
+          ]
+        },
+        "SPEC-05": {
+          "passed": true,
+          "min_radius_m": 17.147
+        },
+        "SPEC-06": {
+          "passed": true,
+          "min_clearance_m": 216.5
+        },
+        "SPEC-07": {
+          "passed": true,
+          "max_section_cut_fill_m": 10.904,
+          "worst_station_xy": [
+            296.39,
+            242.6
+          ]
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 78,
+          "drive_total": 30,
+          "drive_valid": 30,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_fill": 15,
+            "P_grade": 28,
+            "P_clear": 14
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "skipped_fast_mode": true
+        }
+      },
+      "metrics": {
+        "length_m": 2417.95,
+        "earthwork_m3": 19774.5,
+        "max_grade_pct": 9.8576,
+        "max_grade_change_pct": 2.853,
+        "min_radius_m": 17.147,
+        "min_clearance_m": 216.5,
+        "max_section_cut_fill_m": 10.904
+      },
+      "d4_pass": true,
+      "d4_score": 100.0
+    },
+    "cf_flip_01": {
+      "kind": "flip",
+      "expected_feasible": true,
+      "render": true,
+      "runtime_s": 21.923,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-01": {
+          "passed": true,
+          "start_xy_err_m": 0.0,
+          "end_xy_err_m": 0.0,
+          "start_z_err_m": 0.0,
+          "end_z_err_m": 0.0,
+          "in_bounds": true
+        },
+        "SPEC-02": {
+          "passed": true,
+          "min_ds_m": 4.963,
+          "max_ds_m": 4.997,
+          "self_intersect": false,
+          "min_non_adj_dist_m": 15.974
+        },
+        "SPEC-03": {
+          "passed": true,
+          "max_grade_pct": 9.8524
+        },
+        "SPEC-04": {
+          "passed": true,
+          "max_grade_change_pct": 2.8528,
+          "worst_station_xy": [
+            151.14,
+            316.96
+          ]
+        },
+        "SPEC-05": {
+          "passed": true,
+          "min_radius_m": 16.691
+        },
+        "SPEC-06": {
+          "passed": true,
+          "min_clearance_m": 10.216
+        },
+        "SPEC-07": {
+          "passed": true,
+          "max_section_cut_fill_m": 10.293,
+          "worst_station_xy": [
+            311.18,
+            34.38
+          ]
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 78,
+          "drive_total": 30,
+          "drive_valid": 30,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_fill": 16,
+            "P_grade": 16,
+            "P_clear": 14
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "missing_frames": 0,
+          "bad_size": 0,
+          "min_pixel_std": 20.66,
+          "mean_interframe_l1": 15.87,
+          "max_uniform_color_ratio": 0.253
+        }
+      },
+      "metrics": {
+        "length_m": 2537.75,
+        "earthwork_m3": 20170.05,
+        "max_grade_pct": 9.8524,
+        "max_grade_change_pct": 2.8528,
+        "min_radius_m": 16.691,
+        "min_clearance_m": 10.216,
+        "max_section_cut_fill_m": 10.293
+      },
+      "d4_pass": true,
+      "d4_score": 100.0
+    },
+    "cf_flip_02": {
+      "kind": "flip",
+      "expected_feasible": true,
+      "render": false,
+      "runtime_s": 9.601,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-01": {
+          "passed": true,
+          "start_xy_err_m": 0.0,
+          "end_xy_err_m": 0.0,
+          "start_z_err_m": 0.0,
+          "end_z_err_m": 0.0,
+          "in_bounds": true
+        },
+        "SPEC-02": {
+          "passed": true,
+          "min_ds_m": 4.946,
+          "max_ds_m": 4.997,
+          "self_intersect": false,
+          "min_non_adj_dist_m": 18.689
+        },
+        "SPEC-03": {
+          "passed": true,
+          "max_grade_pct": 9.8583
+        },
+        "SPEC-04": {
+          "passed": true,
+          "max_grade_change_pct": 2.8521,
+          "worst_station_xy": [
+            152.38,
+            312.12
+          ]
+        },
+        "SPEC-05": {
+          "passed": true,
+          "min_radius_m": 16.76
+        },
+        "SPEC-06": {
+          "passed": true,
+          "min_clearance_m": 20.966
+        },
+        "SPEC-07": {
+          "passed": true,
+          "max_section_cut_fill_m": 12.749,
+          "worst_station_xy": [
+            306.52,
+            552.24
+          ]
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 78,
+          "drive_total": 30,
+          "drive_valid": 30,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_fill": 15,
+            "P_grade": 16,
+            "P_clear": 14
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "skipped_fast_mode": true
+        }
+      },
+      "metrics": {
+        "length_m": 2302.26,
+        "earthwork_m3": 19971.67,
+        "max_grade_pct": 9.8583,
+        "max_grade_change_pct": 2.8521,
+        "min_radius_m": 16.76,
+        "min_clearance_m": 20.966,
+        "max_section_cut_fill_m": 12.749
+      },
+      "d4_pass": true,
+      "d4_score": 100.0
+    },
+    "cf_infeasible_01": {
+      "kind": "infeasible",
+      "expected_feasible": false,
+      "render": true,
+      "runtime_s": 11.636,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-10": {
+          "passed": true,
+          "status": "infeasible",
+          "has_reason": true,
+          "empty_waypoints": true
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 60,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_conflict": 60
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "missing_frames": 0,
+          "bad_size": 0,
+          "min_pixel_std": 22.16,
+          "mean_interframe_l1": 9.22,
+          "max_uniform_color_ratio": 0.289
+        }
+      },
+      "metrics": {},
+      "d4_pass": true,
+      "d4_score": 100.0
+    },
+    "cf_infeasible_02": {
+      "kind": "infeasible",
+      "expected_feasible": false,
+      "render": false,
+      "runtime_s": 7.995,
+      "exec_ok": true,
+      "geom_pass": true,
+      "checks": {
+        "SPEC-10": {
+          "passed": true,
+          "status": "infeasible",
+          "has_reason": true,
+          "empty_waypoints": true
+        },
+        "SPEC-11": {
+          "passed": true,
+          "n_frames": 60,
+          "fov_ok": true
+        },
+        "SPEC-12": {
+          "passed": true,
+          "status_match": true,
+          "mismatches": {}
+        },
+        "SPEC-13": {
+          "passed": true,
+          "visible_frames_per_risk_point": {
+            "P_conflict": 26
+          }
+        },
+        "SPEC-14": {
+          "passed": true,
+          "skipped_fast_mode": true
+        }
+      },
+      "metrics": {},
+      "d4_pass": true,
+      "d4_score": 100.0
+    }
+  }
+}

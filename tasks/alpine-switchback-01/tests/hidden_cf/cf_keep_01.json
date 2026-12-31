@@ -1,0 +1,33 @@
+{
+  "scenario_id": "cf_keep_01",
+  "start_xy": [
+    660.0,
+    510.0
+  ],
+  "end_xy": [
+    140.0,
+    85.0
+  ],
+  "start_z_m": 1415.347,
+  "end_z_m": 1574.95,
+  "road_width_m": 7.0,
+  "exclusion_zones": [
+    {
+      "id": "EZ-1",
+      "cx": 60.0,
+      "cy": 540.0,
+      "radius_m": 25.0,
+      "description": "Far off-corridor exclusion zone"
+    }
+  ],
+  "constraints": {
+    "max_grade_pct": 10.0,
+    "max_grade_change_pct": 3.0,
+    "min_radius_m": 15.0,
+    "max_section_cut_fill_m": 18.0,
+    "min_non_adjacent_clearance_m": 14.0,
+    "non_adjacent_arc_sep_m": 80.0,
+    "waypoint_spacing_min_m": 2.0,
+    "waypoint_spacing_max_m": 10.0
+  }
+}

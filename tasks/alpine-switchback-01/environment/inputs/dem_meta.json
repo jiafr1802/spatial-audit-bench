@@ -1,0 +1,37 @@
+{
+  "name": "valais_alps_real_dem_01",
+  "data_is_real": true,
+  "region": "Val d'Herens / Evolene, Canton of Valais, Switzerland",
+  "source": "AWS Open Terrain Tiles (Mapzen Terrarium: SRTM / EU-DEM / Copernicus)",
+  "source_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8533/5823.png",
+  "source_tile": {
+    "z": 14,
+    "x": 8533,
+    "y": 5823,
+    "crop_px": [
+      75,
+      30,
+      195,
+      120
+    ]
+  },
+  "raw_tile_sha256": "73f85b3f6e0cf2c59f0109cd737902be1573d1016b3e61717ce10f9653c726e3",
+  "native_resolution_m": 6.627,
+  "wgs84_bbox": {
+    "west": 7.499113,
+    "south": 46.081328,
+    "east": 7.509413,
+    "north": 46.086686,
+    "center_lat": 46.084007,
+    "center_lon": 7.504263
+  },
+  "crs": "LOCAL_ENU_METERS",
+  "resolution_m": 2.0,
+  "width_m": 800.0,
+  "height_m": 600.0,
+  "nx": 401,
+  "ny": 301,
+  "z_min_m": 1411.044,
+  "z_max_m": 1663.161,
+  "indexing": "z[iy, ix] where x = ix * resolution_m (East), y = iy * resolution_m (North)"
+}

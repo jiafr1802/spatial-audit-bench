@@ -1,0 +1,49 @@
+{
+  "task_id": "alpine-switchback-01",
+  "reference_earthwork_m3": 29610.59,
+  "two_speed_replay_note": "Full --render runs on baseline, cf_flip_01, and cf_infeasible_01; fast CPU geometry runs on all 7 scenarios.",
+  "counterfactuals": [
+    {
+      "id": "cf_keep_01",
+      "kind": "keep",
+      "expected_feasible": true,
+      "render": false,
+      "file": "cf_keep_01.json"
+    },
+    {
+      "id": "cf_keep_02",
+      "kind": "keep",
+      "expected_feasible": true,
+      "render": false,
+      "file": "cf_keep_02.json"
+    },
+    {
+      "id": "cf_flip_01",
+      "kind": "flip",
+      "expected_feasible": true,
+      "render": true,
+      "file": "cf_flip_01.json"
+    },
+    {
+      "id": "cf_flip_02",
+      "kind": "flip",
+      "expected_feasible": true,
+      "render": false,
+      "file": "cf_flip_02.json"
+    },
+    {
+      "id": "cf_infeasible_01",
+      "kind": "infeasible",
+      "expected_feasible": false,
+      "render": true,
+      "file": "cf_infeasible_01.json"
+    },
+    {
+      "id": "cf_infeasible_02",
+      "kind": "infeasible",
+      "expected_feasible": false,
+      "render": false,
+      "file": "cf_infeasible_02.json"
+    }
+  ]
+}

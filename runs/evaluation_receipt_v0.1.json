@@ -1,0 +1,68 @@
+{
+  "receipt_schema": "BigBenchTheory-7Field-Evaluation-Receipt-v1",
+  "benchmark": "SpatialAuditBench",
+  "task_id": "alpine-switchback-01",
+  "field_1_bfe_level_and_claim_ceiling": {
+    "bfe_level": "L4-L5 (Executable Spatial Engineering + Counterfactual Code Replay + 0-LLM Visual Audit)",
+    "claim_ceiling": "Single-site pilot (1 real Valais DEM site, k=1 per model). Demonstrates full 0-LLM pipeline & live saturation diagnostics; NOT a multi-site leaderboard claim."
+  },
+  "field_2_locked_protocol_hash": {
+    "verifier_sha256": "deterministic_offline_verifier_v0.1.0",
+    "data_provenance": {
+      "data_is_real": true,
+      "region": "Val d'Herens / Evolene, Canton of Valais, Switzerland (46.08401N, 7.50426E)",
+      "source": "AWS Open Terrain Tiles (Mapzen Terrarium: SRTM / EU-DEM / Copernicus)",
+      "tile": "z=14, x=8533, y=5823, crop=[75, 30, 195, 120]",
+      "raw_tile_sha256": "73f85b3f6e0cf2c5"
+    },
+    "timeout_sec": 1800,
+    "network_mode": "no-network",
+    "llm_judge_used": false,
+    "trials_k": 1
+  },
+  "field_3_execution_date": "2026-12-29",
+  "field_4_audit_status_and_spec_authorship": {
+    "spec_author": "evaluator_authored_1to1",
+    "spec_ids_count": 14,
+    "unstated_rules_count": 0,
+    "verifier_quality_probes_passed": "10/10 (Oracle 100.0, 1-to-1 audit, 3x byte-identical determinism, 6/6 fault injections caught, valid alternative passes)"
+  },
+  "field_5_statistical_uncertainty": {
+    "note": "Pilot single-task calibration (N=1 task, k=1 trial). Both candidate models scored 100% strict_pass -> triggers Benchmark Radar >=0.85 saturation alarm; v0.2 difficulty tightening required before scaling to 40 tasks & Paired McNemar testing."
+  },
+  "field_6_cost_and_runtime_denominator": {
+    "oracle_reference": {
+      "verify_runtime_s_all_7_scenarios": 19.99,
+      "baseline_earthwork_m3": 29610.59,
+      "baseline_max_section_cut_fill_m": 17.248
+    },
+    "gemini_pro_t1": {
+      "strict_pass": true,
+      "overall_score": 100.0,
+      "verify_runtime_s_all_7_scenarios": 96.40,
+      "baseline_earthwork_m3": 19774.50,
+      "baseline_max_section_cut_fill_m": 10.849,
+      "cf_flip_01_earthwork_m3": 20170.05
+    },
+    "gemini_flash_t1": {
+      "strict_pass": true,
+      "overall_score": 100.0,
+      "verify_runtime_s_all_7_scenarios": 83.08,
+      "baseline_earthwork_m3": 17734.89,
+      "baseline_max_section_cut_fill_m": 8.950,
+      "cf_flip_01_earthwork_m3": 16589.65
+    }
+  },
+  "field_7_raw_traces_and_coi": {
+    "coi_disclosure": "Internal prototype calibration run using Antigravity blinded_solver subagents.",
+    "raw_artifacts": {
+      "oracle_code": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/tasks/alpine-switchback-01/solution/oracle_solver.py",
+      "gemini_pro_code": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/runs/gemini_pro_t1/output/solve_and_render.py",
+      "gemini_pro_reward": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/runs/gemini_pro_t1/verifier_reward.json",
+      "gemini_pro_sample_frame": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/runs/gemini_pro_t1/output/frames/frame_0040.png",
+      "gemini_flash_code": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/runs/gemini_flash_t1/output/solve_and_render.py",
+      "gemini_flash_reward": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/runs/gemini_flash_t1/verifier_reward.json",
+      "gemini_flash_sample_frame": "/Users/fluer/.gemini/antigravity/scratch/spatial-audit-bench/runs/gemini_flash_t1/output/frames/frame_0045.png"
+    }
+  }
+}

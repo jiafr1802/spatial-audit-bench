@@ -1,0 +1,29 @@
+# Harbor 0.24.0 Task Specification (SpatialAuditBench v0.1)
+version = "1.0"
+
+[metadata]
+task_id = "alpine-switchback-01"
+suite = "SpatialAuditBench-Core"
+category = "terrain_alignment_earthwork"
+bfe_level = "L4-L5"
+spec_ids = [
+  "SPEC-01", "SPEC-02", "SPEC-03", "SPEC-04", "SPEC-05", "SPEC-06", "SPEC-07",
+  "SPEC-08", "SPEC-09", "SPEC-10", "SPEC-11", "SPEC-12", "SPEC-13", "SPEC-14"
+]
+llm_judge_used = false
+two_speed_replay = true
+
+[agent]
+timeout_sec = 1800  # 30 minutes (20x lighter than FrontierVideo's 6h)
+network_mode = "no-network"
+
+[environment]
+cpus = 4
+memory_mb = 8192
+disk_mb = 4096
+dockerfile = "environment/Dockerfile"
+
+[verifier]
+timeout_sec = 300
+network_mode = "no-network"
+entrypoint = "tests/test.sh"

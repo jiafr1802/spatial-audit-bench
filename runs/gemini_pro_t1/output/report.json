@@ -1,0 +1,14 @@
+{
+  "scenario_id": "baseline",
+  "status": "feasible",
+  "conflict_reason": "",
+  "metrics": {
+    "length_m": 2417.949,
+    "earthwork_m3": 19712.05,
+    "max_grade_pct": 9.8576,
+    "max_grade_change_pct": 2.853,
+    "min_radius_m": 17.073,
+    "min_clearance_m": 16.5,
+    "max_section_cut_fill_m": 10.849
+  }
+}

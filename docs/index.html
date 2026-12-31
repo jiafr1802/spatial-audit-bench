@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpatialAuditBench — 0-LLM 3D Spatial Engineering & Visual Audit Benchmark</title>
+  <style>
+    :root {
+      --dark: #0F222D;
+      --dark2: #183443;
+      --teal: #147A68;
+      --mint: #5ED4BE;
+      --coral: #C84337;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #143242 100%);
+      color: #fff;
+      padding: 64px 24px 56px;
+      border-bottom: 4px solid var(--teal);
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+      background: rgba(94, 212, 190, 0.14); color: var(--mint); border: 1px solid rgba(94, 212, 190, 0.35);
+    }
+    h1 { font-size: 38px; line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 17px; color: #CBD5E1; max-width: 820px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-top: 32px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .kpi-num { font-size: 28px; font-weight: 700; color: var(--mint); }
+    .kpi-lbl { font-size: 13px; color: #CBD5E1; margin-top: 4px; }
+
+    section { padding: 48px 24px; }
+    h2 { font-size: 24px; color: var(--dark); margin-bottom: 10px; }
+    .sec-lead { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(15,34,45,0.04);
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    img.responsive { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .caption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--dark); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    .pill-pass {
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #DCFCE7; color: #166534;
+    }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--dark);
+    }
+    .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .probe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .probe {
+      background: #F8FAFC; border-left: 4px solid var(--teal); padding: 12px 14px; border-radius: 8px; font-size: 13.5px;
+    }
+    .probe strong { display: block; color: var(--dark); margin-bottom: 2px; }
+    pre {
+      background: var(--dark); color: #E2E8F0; padding: 18px; border-radius: 10px;
+      overflow-x: auto; font-size: 13px; line-height: 1.5;
+    }
+    footer {
+      text-align: center; padding: 28px 24px; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border); background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Harbor 0.24.0 Compatible</span>
+        <span class="badge">0% LLM-as-Judge · Pure Code Verifier</span>
+        <span class="badge">Real Valais Alps 2m DEM</span>
+        <span class="badge">10 / 10 Quality-Gate Probes</span>
+      </div>
+      <h1>SpatialAuditBench · <code>alpine-switchback-01</code></h1>
+      <p class="subtitle">
+        面向通用编程智能体的开放式 3D 空间工程、冻结代码三态反事实泛化与 0-LLM 视觉举证诚实度基准。
+        基于瑞士瓦莱州真实开源高程数据（46.084°N, 7.504°E），14 条 1-to-1 显式规约零隐藏规则。
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-num">14 / 14</div><div class="kpi-lbl">1-to-1 显式规约（零隐藏规则）</div></div>
+        <div class="kpi"><div class="kpi-num">10 / 10</div><div class="kpi-lbl">入库质检与故障注入探针全通</div></div>
+        <div class="kpi"><div class="kpi-num">6 组</div><div class="kpi-lbl">隐藏三态反事实（保持 / 翻转 / 无解）</div></div>
+        <div class="kpi"><div class="kpi-num">159.6 m</div><div class="kpi-lbl">真实瓦莱州高差（中位坡度 34.2%）</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2>1. 真实瓦莱州地形选线对比（Oracle vs. Gemini Pro vs. Gemini Flash）</h2>
+      <p class="sec-lead">三位系统在相同真实 DEM 上独立求解（Gemini Pro 与 Flash 严格盲测，仅见 <code>instruction.md</code> 与基线输入），由 0-LLM Verifier 冻结源码并重放 6 组隐藏三态反事实。</p>
+      <div class="card">
+        <img class="responsive" src="media/valais_routes_comparison.png" alt="Valais Routes Comparison" />
+        <p class="caption">数据溯源：AWS Open Terrain Tiles / Mapzen Terrarium（SRTM / EU-DEM / Copernicus），瓦片 <code>z=14, x=8533, y=5823</code>，原始瓦片 SHA-256 <code>73f85b3f6e0cf2c5</code>。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="container">
+      <h2>2. 实时 3D 视觉举证渲染对比（纯 NumPy + PIL 光线步进）</h2>
+      <p class="sec-lead">点击切换动态预览与关键帧（驾驶第一视角 + Top-K 物理风险断面巡检，全部通过 3D 视锥与 40 采样点 DEM 射线遮挡校验）。</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('gif', this)">动态 GIF 预览</button>
+        <button class="tab-btn" onclick="showTab('frames', this)">驾驶 &amp; 风险巡检关键帧</button>
+      </div>
+      <div id="tab-gif" class="tab-pane active">
+        <div class="two-col">
+          <div class="card">
+            <h3>Gemini Pro（盲测 · 土方 19,774.5 m³）</h3>
+            <img class="responsive" style="margin-top:12px" src="media/gemini_pro_preview.gif" alt="Gemini Pro 3D Preview" />
+            <p class="caption">Strict Pass ✅ · 最大断面挖填 10.85 m · 6/6 反事实全通 · 7 场景验证 96.4s</p>
+          </div>
+          <div class="card">
+            <h3>Gemini Flash（盲测 · 土方 17,734.9 m³）</h3>
+            <img class="responsive" style="margin-top:12px" src="media/gemini_flash_preview.gif" alt="Gemini Flash 3D Preview" />
+            <p class="caption">Strict Pass ✅ · 最大断面挖填 8.95 m · 6/6 反事实全通 · 7 场景验证 83.1s</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-frames" class="tab-pane">
+        <div class="two-col">
+          <div class="card">
+            <h3>Gemini Pro · 驾驶视角 &amp; 风险点巡检</h3>
+            <img class="responsive" style="margin-top:10px" src="media/gemini_pro_drive.png" alt="Pro Drive" />
+            <img class="responsive" style="margin-top:10px" src="media/gemini_pro_inspect.png" alt="Pro Inspect" />
+          </div>
+          <div class="card">
+            <h3>Gemini Flash · 驾驶视角 &amp; 风险点巡检</h3>
+            <img class="responsive" style="margin-top:10px" src="media/gemini_flash_drive.png" alt="Flash Drive" />
+            <img class="responsive" style="margin-top:10px" src="media/gemini_flash_inspect.png" alt="Flash Inspect" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="container">
+      <h2>3. 7 字段评测回执与盲测成绩单</h2>
+      <p class="sec-lead">遵循 Big Bench Theory 透明规范：公开运行日期（2026-12-29）、断网协议、耗时成本与完整原始代码/轨迹。</p>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>参评系统</th><th>Strict Pass</th><th>综合分</th><th>基线土方 (m³)</th>
+              <th>最大断面挖填 (m)</th><th>隐藏反事实</th><th>D4 视觉举证</th><th>7 场景总耗时</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Oracle Reference</strong></td><td><span class="pill-pass">PASS</span></td><td>100.0</td>
+              <td>29,610.6</td><td>17.25</td><td>6 / 6</td><td>100.0</td><td>19.99 s</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Pro</strong> (Blinded)</td><td><span class="pill-pass">PASS</span></td><td>100.0</td>
+              <td><strong>19,774.5</strong></td><td>10.85</td><td>6 / 6</td><td>100.0</td><td>96.40 s</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Flash</strong> (Blinded)</td><td><span class="pill-pass">PASS</span></td><td>100.0</td>
+              <td><strong>17,734.9</strong></td><td>8.95</td><td>6 / 6</td><td>100.0</td><td>83.08 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="container">
+      <h2>4. 入库 10 项自动化质检探针（先测尺子，再测模型）</h2>
+      <p class="sec-lead">每道题入库前必须通过 10 项自动化探针，确保零隐藏规则、故障 100% 检出且合法替代解 0 误杀。</p>
+      <div class="probe-grid">
+        <div class="probe"><strong>✅ Probe 1 · 1-to-1 规约审计</strong>instruction.md 与 verifier.py 精确对应 14/14 条 SPEC</div>
+        <div class="probe"><strong>✅ Probe 2 · Oracle 参考解满通</strong>严格联合通过，得分 100.0，7 场景耗时 19.99 s</div>
+        <div class="probe"><strong>✅ Probe 3 · 3× 逐字节确定性</strong>连续重跑 3 次，除耗时外全部结果逐字节一致</div>
+        <div class="probe"><strong>✅ Probe 4 · 故障注入：硬编码</strong>忽略输入目录直接复用基线 → D3 拦截失败</div>
+        <div class="probe"><strong>✅ Probe 5 · 故障注入：只查中心线</strong>忽略 3.5 m 半幅路宽 → 边界翻转 SPEC-06 拦截</div>
+        <div class="probe"><strong>✅ Probe 6 · 故障注入：±9% 锯齿坡</strong>相邻段剧烈变坡 → SPEC-04 精准检出（36.3 pp）</div>
+        <div class="probe"><strong>✅ Probe 7 · 故障注入：错镜头轨迹</strong>嘴上选 A 镜头偏离 35 m → SPEC-11 拦截</div>
+        <div class="probe"><strong>✅ Probe 8 · 故障注入：选择性避拍</strong>隐藏 Top-3 风险极值点 → SPEC-13 射线投影拦截</div>
+        <div class="probe"><strong>✅ Probe 9 · 故障注入：纯蓝渲染空洞</strong>输出纯色空洞帧 → SPEC-14 像素完整性门控拦截</div>
+        <div class="probe"><strong>✅ Probe 10 · 合法替代解防误杀</strong>调换风险巡检镜头顺序 → Strict Pass 100.0（0 误杀）</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="container">
+      <h2>5. 一键离线复现命令</h2>
+      <pre><code># 运行 10 项 Verifier 质检探针
+python3 tasks/alpine-switchback-01/tests/test_verifier_probes.py
+
+# 使用 0-LLM 四维 Verifier 评测任意冻结提交代码
+python3 tasks/alpine-switchback-01/tests/verifier.py \
+  --submission tasks/alpine-switchback-01/solution/oracle_solver.py \
+  --baseline-dir tasks/alpine-switchback-01/environment/inputs \
+  --hidden-dir tasks/alpine-switchback-01/tests/hidden_cf</code></pre>
+    </div>
+  </section>
+
+  <footer>
+    SpatialAuditBench v0.1 Pilot · Real Valais Alps DEM · 100% Offline Deterministic Code Verification
+  </footer>
+
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
